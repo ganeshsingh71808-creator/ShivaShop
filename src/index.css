@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-brand-950: #0E271B;
+  --color-brand-900: #143A28;
+  --color-brand-800: #1B4E35;
+  --color-brand-700: #1E6B43;
+  --color-brand-600: #258051;
+  --color-brand-100: #E5F1E9;
+  --color-brand-50: #F2F7F4;
+
+  --color-accent-600: #CA8A04;
+  --color-accent-500: #EAB308;
+  --color-accent-200: #FEF08A;
+  --color-accent-50: #FEFCE8;
+
+  --color-canvas: #F9FAF8;
+  --color-surface: #FFFFFF;
+  --color-line: #E2E7E1;
+  --color-ink: #132219;
+  --color-ink-muted: #526258;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Custom subtle scrollbars for horizontal category strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
